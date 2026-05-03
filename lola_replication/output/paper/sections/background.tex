@@ -1,0 +1,52 @@
+\section{Background}
+\label{sec:background}
+
+\subsection{Multi-Armed Bandits}
+
+The multi-armed bandit (MAB) problem formalizes the exploration-exploitation trade-off~\citep{robbins1952some}. A learner sequentially selects arms $a_t \in \{1, \ldots, K\}$ and observes stochastic rewards drawn from unknown distributions. The goal is to maximize cumulative reward, or equivalently minimize \emph{cumulative regret}:
+\begin{equation} \label{eq:regret}
+R(T) = T \cdot \mu^* - \sum_{t=1}^{T} \mu_{a_t}
+\end{equation}
+where $\mu^* = \max_k \mu_k$ is the best arm's expected reward and $\mu_{a_t}$ is the expected reward of the selected arm at time $t$. The seminal Lai-Robbins lower bound~\citep{lai1985asymptotically} establishes that any reasonable allocation rule must incur $\Omega(\sum_{k \neq k^*} \log T / D(\mu_k \| \mu^*))$ regret, where $D$ is the KL divergence.
+
+\subsubsection{Upper Confidence Bound (UCB)}
+
+UCB algorithms~\citep{auer2002finite} maintain optimistic estimates of each arm's reward, selecting:
+\begin{equation} \label{eq:ucb}
+a_t = \arg\max_k \left[ \hat{p}_k^t + \alpha \sqrt{\frac{\log t}{n_k^t}} \right]
+\end{equation}
+where $\hat{p}_k^t = c_k / n_k$ is the empirical mean reward for arm $k$, $n_k^t$ is the number of pulls, and $\alpha$ controls exploration intensity. UCB1 achieves $O(\sqrt{KT \log T})$ regret~\citep{auer2002finite}. The hyperparameter $\alpha$ governs the exploration-exploitation balance: larger values increase exploration, while smaller values favor exploitation.
+
+\subsubsection{Thompson Sampling}
+
+Thompson Sampling~\citep{thompson1933likelihood} takes a Bayesian approach, maintaining a posterior distribution over each arm's reward probability and sampling from it to select arms. For Bernoulli rewards, the conjugate Beta posterior gives:
+\begin{equation}
+a_t = \arg\max_k \left[ \text{Beta}(\alpha_k + s_k,\; \beta_k + f_k) \right]
+\end{equation}
+where $s_k$ and $f_k$ are the counts of successes and failures for arm $k$. Thompson Sampling was shown to achieve near-optimal $O(\sqrt{KT})$ regret~\citep{agrawal2012analysis} and to be asymptotically optimal~\citep{kaufmann2012thompson}.
+
+\subsubsection{Explore-and-Commit}
+
+The Explore-and-Commit (E\&C) strategy divides the time horizon into a pure exploration phase of $B = \rho K \tau$ rounds (where $\rho \in (0,1)$ controls the exploration fraction), followed by pure exploitation of the empirically best arm. While simple, E\&C provides a useful benchmark: its fixed exploration budget makes it predictable but potentially wasteful when the exploration phase is too long or too short relative to the true reward gaps.
+
+\subsection{Best Arm Identification}
+
+In contrast to regret minimization, Best Arm Identification (BAI) aims to identify the arm with the highest expected reward using as few samples as possible. Two formulations exist: fixed-confidence (minimize samples subject to $P(\text{error}) \leq \delta$) and fixed-budget (maximize accuracy given $T$ total samples). Key algorithms include Successive Elimination~\citep{karnin2013almost} and LUCB~\citep{audibert2010best}, which progressively eliminate arms whose confidence intervals exclude them from being optimal.
+
+\subsection{Content Experimentation with Bandits}
+
+Multi-armed bandits have been widely applied to content optimization. \citet{agarwal2009exploit} applied UCB and Thompson Sampling to Yahoo!'s content optimization, demonstrating significant CTR improvements. \citet{li2010contextual} introduced LinUCB for personalized news recommendation using contextual features, achieving strong performance on Yahoo!'s Front Page. \citet{scott2010modern} provided a practical Bayesian perspective on bandit algorithms for web applications. These applications share a common structure: each ``arm'' is a content variant (headline, image, layout), and the reward is a binary click signal.
+
+\subsection{LLMs for Prediction}
+
+Large language models have demonstrated remarkable capabilities for zero-shot and few-shot prediction~\citep{brown2020language,openai2023gpt4}. Three approaches are relevant to CTR prediction:
+
+\begin{enumerate}
+\item \textbf{Prompt-based prediction.} Directly querying an LLM to estimate a headline's CTR, optionally providing demonstration examples (in-context learning).
+\item \textbf{Embedding-based prediction.} Generating dense vector representations of headlines using models such as OpenAI's text-embedding-3-large, then training a simple regressor (e.g., Ridge regression) on these embeddings.
+\item \textbf{Fine-tuning.} Adapting a pre-trained LLM via parameter-efficient methods such as LoRA~\citep{hu2022lora} to directly predict CTR from headline text.
+\end{enumerate}
+
+\subsection{Bridging LLMs and Online Learning}
+
+The key challenge in combining LLM predictions with bandit algorithms is that LLM outputs are \emph{point estimates} that may be biased or miscalibrated. Simply selecting the arm with the highest LLM-predicted CTR ignores both prediction uncertainty and the potential for online feedback to correct errors. LOLA's contribution is to treat LLM predictions as informative pseudo-samples within a UCB framework, retaining the algorithm's ability to explore and correct mispredictions through observed rewards.

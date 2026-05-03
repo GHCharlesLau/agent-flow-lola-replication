@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Best-arm identification accuracy for pure LLM prediction methods. Accuracy measures the fraction of A/B tests where the LLM assigns the highest predicted CTR to the truly best headline.}
+\label{tab:table6}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{Our Accuracy} & \textbf{Paper Accuracy} & \textbf{Gap (pp)} \\
+\midrule
+Random baseline          & 29.91\% & 33.02\% & $-$3.11 \\
+GPT-4o 0-shot            & 35.77\% & 39.96\% & $-$4.19 \\
+GPT-4o-mini 0-shot       & 35.28\% & ---     & ---    \\
+GPT-4o-mini 2 demos      & 33.82\% & ---     & ---    \\
+GPT-4o-mini 5 demos      & 33.49\% & ---     & ---    \\
+LoRA (DeepSeek-7B)       & 42.89\% & 46.86\% & $-$3.97 \\
+Embedding (OpenAI-256d)   & 44.05\% & 46.28\% & $-$2.23 \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+\footnotesize Significance levels: $^*$ $p \leq 0.05$, $^{**}$ $p \leq 0.01$, $^{***}$ $p \leq 0.001$, $^{****}$ $p \leq 0.0001$. Wilcoxon signed-rank test, one-sided.
+\end{table}

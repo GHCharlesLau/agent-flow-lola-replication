@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{Best Arm Identification: accuracy and sample complexity. LOLA-BAI achieves 45\% sample reduction at the cost of 8.6 pp lower accuracy.}
+\label{tab:bai}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Accuracy} & \textbf{Avg.\ Samples} & \textbf{Std.\ Samples} \\
+\midrule
+Uniform BAI  & 68.6\% & 31,615 & 15,640 \\
+LOLA-BAI     & 60.0\% & 17,500 & 10,247 \\
+\midrule
+\multicolumn{4}{l}{\footnotesize LOLA-BAI uses 44.7\% fewer samples than uniform BAI.} \\
+\bottomrule
+\end{tabular}
+\end{table}

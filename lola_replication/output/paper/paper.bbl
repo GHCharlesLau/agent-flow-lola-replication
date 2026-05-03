@@ -1,0 +1,101 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2009)Agarwal, Chen, and Elango]{agarwal2009exploit}
+Deepak Agarwal, Bee-Chung Chen, and Pradheep Elango.
+\newblock Explore/exploit schemes for web content optimization.
+\newblock In \emph{IEEE ICDM}, 2009.
+
+\bibitem[Agrawal and Goyal(2012)]{agrawal2012analysis}
+Shipra Agrawal and Navin Goyal.
+\newblock Analysis of {Thompson} sampling for the multi-armed bandit problem.
+\newblock In \emph{COLT}, volume~23 of \emph{JMLR W\&CP}, pages 39.1--39.26,
+  2012.
+
+\bibitem[Audibert et~al.(2010)Audibert, Bubeck, and Munos]{audibert2010best}
+Jean-Yves Audibert, S{\'e}bastien Bubeck, and R{\'e}mi Munos.
+\newblock Best arm identification in multi-armed bandits.
+\newblock In \emph{COLT}, 2010.
+
+\bibitem[Auer et~al.(2002)Auer, Cesa-Bianchi, and Fischer]{auer2002finite}
+Peter Auer, Nicol{\`o} Cesa-Bianchi, and Paul Fischer.
+\newblock Finite-time analysis of the multiarmed bandit problem.
+\newblock \emph{Machine Learning}, 47\penalty0 (2--3):\penalty0 235--256, 2002.
+
+\bibitem[Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal,
+  Neelakantan, Shyam, Sastry, Askell, et~al.]{brown2020language}
+Tom~B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared~D. Kaplan,
+  Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+  Askell, et~al.
+\newblock Language models are few-shot learners.
+\newblock In \emph{NeurIPS}, 2020.
+
+\bibitem[Hu et~al.(2023)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{ICLR}, 2023.
+
+\bibitem[Karnin et~al.(2013)Karnin, Koren, and Somekh]{karnin2013almost}
+Zohar Karnin, Tomer Koren, and Oren Somekh.
+\newblock Almost optimal exploration in multi-armed bandits.
+\newblock In \emph{ICML}, volume~28 of \emph{PMLR}, pages 1238--1246, 2013.
+
+\bibitem[Kaufmann et~al.(2012)Kaufmann, Korda, and Munos]{kaufmann2012thompson}
+Emilie Kaufmann, Nathaniel Korda, and R{\'e}mi Munos.
+\newblock {Thompson} sampling: Asymptotically optimal in the expected regret
+  sense.
+\newblock In \emph{NeurIPS}, 2012.
+
+\bibitem[Lai and Robbins(1985)]{lai1985asymptotically}
+Tze~Leung Lai and Herbert Robbins.
+\newblock Asymptotically efficient adaptive allocation rules.
+\newblock \emph{Advances in Applied Mathematics}, 6\penalty0 (1):\penalty0
+  4--22, 1985.
+
+\bibitem[Li et~al.(2010)Li, Chu, Langford, and Schapire]{li2010contextual}
+Lihong Li, Wei Chu, John Langford, and Robert~E. Schapire.
+\newblock A contextual-bandit approach to personalized news article
+  recommendation.
+\newblock In \emph{WWW}, pages 661--670, 2010.
+
+\bibitem[{OpenAI}(2023)]{openai2023gpt4}
+{OpenAI}.
+\newblock {GPT-4} technical report.
+\newblock \emph{arXiv preprint arXiv:2303.08774}, 2023.
+
+\bibitem[Robbins(1952)]{robbins1952some}
+Herbert Robbins.
+\newblock Some aspects of the sequential design of experiments.
+\newblock \emph{Bulletin of the American Mathematical Society}, 58\penalty0
+  (5):\penalty0 527--535, 1952.
+
+\bibitem[Scott(2010)]{scott2010modern}
+Steven~L. Scott.
+\newblock A modern {Bayesian} look at the multi-armed bandit.
+\newblock \emph{Journal of the Royal Statistical Society: Series C},
+  59\penalty0 (3):\penalty0 401--415, 2010.
+
+\bibitem[Thompson(1933)]{thompson1933likelihood}
+William~R. Thompson.
+\newblock On the likelihood that one unknown probability exceeds another in
+  view of the evidence of two samples.
+\newblock \emph{Biometrika}, 25\penalty0 (3--4):\penalty0 285--294, 1933.
+
+\bibitem[{Upworthy Research Archive}(2020)]{upworthy2020}
+{Upworthy Research Archive}.
+\newblock Upworthy research archive dataset, 2020.
+\newblock URL \url{https://www.upworthy.com/research}.
+
+\bibitem[Ye et~al.(2025)Ye, Yoganarasimhan, and Zheng]{ye2025lola}
+Zhuoran Ye, Hema Yoganarasimhan, and Yu~Zheng.
+\newblock {LOLA}: {LLM}-assisted online learning algorithm for content
+  experiments.
+\newblock \emph{Working Paper}, 2025.
+
+\end{thebibliography}

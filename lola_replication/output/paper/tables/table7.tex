@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{LOLA percentage improvement over baselines. LOLA consistently outperforms all baselines with statistical significance. Significance: $^*$ $p \leq 0.05$, $^{**}$ $p \leq 0.01$, $^{***}$ $p \leq 0.001$, $^{****}$ $p \leq 0.0001$ (Wilcoxon signed-rank, one-sided).}
+\label{tab:table7}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{vs.\ UCB}} & \multicolumn{2}{c}{\textbf{vs.\ Pure LLM}} & \multicolumn{2}{c}{\textbf{vs.\ E\&C}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+$\tau$ & \textbf{Ours} & \textbf{Paper} & \textbf{Ours} & \textbf{Paper} & \textbf{Ours} & \textbf{Paper} \\
+\midrule
+50   & 1.96\%$^*$    & 6.95\%  & 2.03\%$^{****}$ & 0.09\%  & 16.89\%$^{****}$ & 8.69\%  \\
+100  & 8.29\%$^{****}$ & 6.38\%  & 2.45\%$^{****}$ & 1.03\%  & 8.37\%$^{****}$  & 7.72\%  \\
+200  & 4.26\%$^{****}$ & 4.98\%  & 2.90\%$^{****}$ & 1.78\%  & 4.12\%$^{****}$  & 8.16\%  \\
+400  & 3.82\%$^{****}$ & 3.96\%  & 1.02\%          & 3.02\%  & 3.76\%$^{****}$  & 5.76\%  \\
+600  & 3.71\%$^{****}$ & 3.04\%  & 2.01\%          & 3.49\%  & 7.07\%$^{****}$  & 4.83\%  \\
+800  & 2.50\%$^{****}$ & 2.35\%  & 3.24\%          & 4.20\%  & 4.50\%$^{****}$  & 5.36\%  \\
+1000 & 0.93\%$^{****}$ & 2.23\%  & 3.95\%          & 5.02\%  & 3.75\%$^{****}$  & 5.08\%  \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

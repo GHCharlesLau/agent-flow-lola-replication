@@ -1,0 +1,41 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Upworthy Research Archive}
+
+We use the Upworthy Research Archive~\citep{upworthy2020}, a publicly available dataset of headline A/B tests conducted by Upworthy.com between January 2013 and April 2015. Each test presents multiple headline variants for the same news article to different users, recording impressions and clicks for each variant. This provides ground-truth CTR for evaluating bandit algorithms.
+
+\subsection{Data Structure}
+
+The raw dataset consists of three CSV files (confirmatory, exploratory, and holdout packages) containing 77,245 headline packages grouped into 17,681 unique tests. Each package records:
+\begin{itemize}
+\item \texttt{test\_id}: identifier linking headlines from the same A/B test
+\item \texttt{headline}: the headline text shown to users
+\item \texttt{impressions}: number of times the headline was displayed
+\item \texttt{clicks}: number of clicks received
+\item \texttt{CTR}: click-through rate (clicks / impressions)
+\end{itemize}
+
+\subsection{Preprocessing}
+
+Following the original paper, we apply the following preprocessing steps:
+\begin{enumerate}
+\item \textbf{Filter valid tests.} Retain only tests with at least two headline variants (arms), ensuring a meaningful bandit problem.
+\item \textbf{Remove headline leakage.} Ensure no headline appears in both train and test splits, preventing information leakage through duplicate content.
+\item \textbf{Compute CTR.} Calculate CTR as clicks divided by impressions for each headline.
+\item \textbf{Chronological split.} Divide data 70/10/20 by creation date into training, validation, and test sets, preserving temporal ordering to avoid look-ahead bias.
+\end{enumerate}
+
+\subsection{Summary Statistics}
+
+Table~\ref{tab:table2} presents the dataset summary. Our preprocessing yields statistics closely matching the original paper: 17,681 tests, 77,245 packages, and 277 million total impressions. The average CTR across all headlines is approximately 1.35\%, reflecting the typical low click-through rates in news content. The average number of headline variants per test is 4.37, with tests ranging from 2 to 11 variants.
+
+\subsection{Variable Definitions}
+
+We define the following key variables for the bandit simulation:
+\begin{itemize}
+\item $K$: number of arms (headline variants) in a given test
+\item $\tau$: budget parameter (impressions per arm); total horizon $T = \tau \times K$
+\item $\mu_k$: true CTR of arm $k$ (ground truth from historical data)
+\item $\hat{\mu}_k^{\text{LLM}}$: LLM-predicted CTR for arm $k$
+\end{itemize}

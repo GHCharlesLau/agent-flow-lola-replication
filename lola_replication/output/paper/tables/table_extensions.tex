@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Extension algorithm comparison: average reward $\pm$ standard deviation across 3,019 A/B tests at $\tau \in \{100, 500, 1000\}$.}
+\label{tab:extensions}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Algorithm} & $\tau = 100$ & $\tau = 500$ & $\tau = 1000$ \\
+\midrule
+UCB                 & $5.25 \pm 5.53$  & $28.00 \pm 27.41$ & $58.22 \pm 56.07$ \\
+E\&C ($\rho=0.3$)   & $4.54 \pm 5.16$  & $25.93 \pm 26.27$ & $54.01 \pm 51.98$ \\
+Pure LLM            & $5.55 \pm 5.67$  & $28.89 \pm 26.21$ & $56.53 \pm 52.22$ \\
+\textbf{LOLA-UCB}   & $\mathbf{5.69 \pm 5.78}$  & $\mathbf{28.92 \pm 28.02}$ & $\mathbf{58.76 \pm 55.55}$ \\
+Thompson Sampling   & $5.15 \pm 5.36$  & $27.06 \pm 26.18$ & $55.96 \pm 53.34$ \\
+LOLA-Thompson       & $5.47 \pm 5.58$  & $28.12 \pm 27.12$ & $57.51 \pm 55.05$ \\
+LinUCB              & $5.31 \pm 5.70$  & $27.65 \pm 27.08$ & $56.73 \pm 54.53$ \\
+LOLA-Contextual     & $5.63 \pm 5.70$  & $28.94 \pm 27.75$ & $58.68 \pm 55.37$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

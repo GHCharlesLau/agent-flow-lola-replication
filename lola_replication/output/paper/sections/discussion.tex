@@ -1,0 +1,61 @@
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+\subsection{Summary of Findings}
+
+This paper replicates and extends the LOLA framework for LLM-assisted online learning in content experimentation. Our main findings are:
+
+\begin{enumerate}
+\item \textbf{LOLA-UCB is effective.} The LLM-2UCBs algorithm consistently outperforms standard UCB, Explore-and-Commit, and pure LLM selection across all tested budget levels. Improvements over UCB range from 0.9\% to 8.3\% and are statistically significant at $p \leq 0.05$ in all cases.
+
+\item \textbf{Replication largely confirms the original.} The direction and approximate magnitude of LOLA's advantage match the original paper~\citep{ye2025lola}. Discrepancies at extreme $\tau$ values ($\tau = 50, 1000$) are attributable to differences in LLM prediction methodology and data preprocessing.
+
+\item \textbf{Conservative selection is key.} The $\min\{U_k^1, U_k^2\}$ operator is LOLA's core mechanism: it leverages LLM predictions when they align with empirical evidence but defers to exploration when they conflict. This is confirmed by the graceful degradation under noisy predictions.
+
+\item \textbf{Extensions show mixed results.} LOLA-Thompson improves over standard TS but not LOLA-UCB. LOLA-BAI trades accuracy for sample efficiency. Contextual bonuses provide marginal gains over LOLA-UCB.
+\end{enumerate}
+
+\subsection{Replication Assessment}
+
+Our replication achieves somewhat lower absolute performance than the original paper across all metrics (Table~6 accuracy 2--4 pp lower, Table~7 improvements occasionally smaller). These discrepancies are expected given:
+
+\begin{itemize}
+\item \textbf{Different LLM backends.} We use GPT-4o and DeepSeek-7B instead of GPT-4 and Llama-3-8B. Model choice affects both prediction accuracy and the quality of priors fed to the bandit algorithm.
+\item \textbf{Different embedding models.} We use text-embedding-3-large (256d) instead of potentially different embeddings used in the original.
+\item \textbf{Implementation details.} Minor differences in preprocessing, random seeds, and simulation code can compound into measurable performance gaps.
+\end{itemize}
+
+Despite these differences, the qualitative conclusions are identical: LOLA-UCB is the best-performing algorithm, and LLM predictions provide genuine value for online content optimization.
+
+\subsection{Practical Implications}
+
+For practitioners running content experiments, our results suggest:
+\begin{itemize}
+\item \textbf{Use LOLA-UCB at moderate budgets.} The largest gains over standard UCB occur at $\tau \in \{100, 500\}$, where LLM priors significantly accelerate convergence.
+\item \textbf{Don't rely on pure LLM selection.} Even the best LLM predictor achieves only 44\% best-arm accuracy; online learning is essential for reliable optimization.
+\item \textbf{LOLA-BAI for sample-constrained settings.} When the goal is identifying the best headline with minimal traffic, LOLA-BAI's 45\% sample reduction is practically valuable despite lower accuracy.
+\end{itemize}
+
+\subsection{Limitations}
+
+Several limitations should be noted:
+\begin{itemize}
+\item \textbf{Simulation, not live deployment.} Our evaluation uses historical CTR as ground-truth reward probabilities with Bernoulli-simulated clicks. Real-world deployment would face non-stationary rewards, position effects, and user heterogeneity.
+\item \textbf{Single content domain.} The Upworthy dataset covers news headlines from 2013--2015. Generalization to other content domains (e-commerce, social media) is not guaranteed.
+\item \textbf{API dependencies.} Prompt-based prediction requires API access to proprietary LLMs, incurring cost and latency. Embedding-based prediction mitigates this but requires a training phase.
+\item \textbf{Model versioning.} LLMs evolve rapidly; our results are specific to GPT-4o, DeepSeek-7B, and text-embedding-3-large as of 2025.
+\end{itemize}
+
+\subsection{Future Work}
+
+Several directions merit further investigation:
+\begin{itemize}
+\item \textbf{Newer LLMs.} Testing with GPT-4.1, Claude, and Gemini could improve LLM prediction quality and LOLA's advantage.
+\item \textbf{Non-stationary environments.} Extending LOLA to handle changing reward distributions (e.g., news cycles, trending topics) using sliding-window or adaptive prior methods.
+\item \textbf{Large-scale deployment.} Evaluating LOLA in a live A/B testing platform with real user traffic.
+\item \textbf{Alternative LLM-bandit interfaces.} Beyond pseudo-samples, LLMs could provide confidence intervals, ranking preferences, or natural language explanations for their predictions.
+\end{itemize}
+
+\subsection{Conclusion}
+
+The LOLA framework represents a principled and effective approach to combining LLM predictions with online learning for content experimentation. Our independent replication confirms its core contribution: treating LLM predictions as informative pseudo-samples within a conservative UCB framework reliably outperforms both standard bandit algorithms and pure LLM selection. The framework is robust to LLM prediction noise, computationally lightweight (no per-round LLM calls), and applicable to any domain where LLMs can provide reasonable prior estimates of arm quality.

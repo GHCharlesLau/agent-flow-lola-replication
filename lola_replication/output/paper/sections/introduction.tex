@@ -1,0 +1,41 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Motivation}
+
+Content experimentation is the backbone of digital media optimization. Publishers, platforms, and advertisers routinely conduct A/B tests---showing different headlines, images, or layouts to subsets of users---to identify content that maximizes engagement metrics such as click-through rate (CTR). At scale, organizations run thousands of simultaneous experiments, each involving multiple competing variants. The Upworthy Research Archive alone documents 17,681 headline tests conducted between 2013 and 2015, generating 277 million impressions across 77,245 headline packages.
+
+Traditional A/B testing allocates traffic equally between variants, which is statistically clean but wasteful: inferior content continues receiving traffic long after sufficient data has been collected to identify it as suboptimal. Multi-armed bandit algorithms address this inefficiency by dynamically shifting traffic toward better-performing variants, balancing exploration (gathering information) with exploitation (leveraging what is already known). Algorithms such as UCB~\citep{auer2002finite} and Thompson Sampling~\citep{thompson1933likelihood,agrawal2012analysis} provide principled frameworks for this trade-off, achieving sublinear regret relative to always selecting the best arm.
+
+However, standard bandit algorithms start from a position of complete ignorance about arm quality. In content experimentation, practitioners often have substantial prior knowledge: editorial intuition, historical performance data, or---increasingly---predictions from large language models (LLMs). Modern LLMs can assess headline quality, predict reader engagement, and generate effective copy~\citep{brown2020language,openai2023gpt4}. This raises a natural question: can LLM predictions be systematically integrated into online learning to accelerate content optimization?
+
+\subsection{Research Question}
+
+Ye et al.\ (2025) proposed LOLA (LLM-Assisted Online Learning Algorithm), a two-step framework that (1) uses an LLM to generate CTR predictions for each content variant offline, and (2) feeds these predictions into a modified bandit algorithm (LLM-2UCBs) that treats LLM predictions as pseudo-samples. The key insight is that the LLM-augmented UCB index incorporates prior information while a conservative $\min\{\cdot,\cdot\}$ selection guards against LLM prediction errors.
+
+We pursue two objectives in this paper:
+
+\begin{enumerate}
+\item \textbf{Replication.} Independently replicate the LOLA framework using the Upworthy dataset, evaluating whether the reported performance gains hold under our implementation. We use GPT-4o for prompt-based prediction, text-embedding-3-large with Ridge regression for embedding-based prediction, and DeepSeek-7B with LoRA fine-tuning~\citep{hu2022lora} for the fine-tuning approach.
+\item \textbf{Extension.} Propose and evaluate three extensions: (a) Thompson Sampling with LLM-informed Beta priors, (b) Best Arm Identification with LLM-guided candidate reduction, and (c) contextual bandits that leverage headline embedding similarity for exploration bonuses.
+\end{enumerate}
+
+\subsection{Preview of Findings}
+
+Our replication broadly confirms the LOLA framework's effectiveness. LOLA-UCB outperforms standard UCB by 0.9--8.3\% across budget levels $\tau \in \{50, 100, \ldots, 1000\}$, with improvements statistically significant at $p \leq 0.05$ in all cases. The magnitude and direction of improvements are generally consistent with the original paper, though our results differ at extreme budget sizes ($\tau = 50$ and $\tau = 1000$), likely reflecting differences in the LLM prediction methodology.
+
+Among our extensions, LOLA-Thompson improves over standard Thompson Sampling but does not surpass LOLA-UCB. LOLA-BAI achieves 45\% sample complexity reduction compared to uniform sampling in best arm identification, at the cost of 8.6 percentage points in accuracy. Contextual bandit extensions provide marginal additional value over LOLA-UCB, suggesting that embedding-based context does not substantially differentiate arm quality when LLM priors are already informative.
+
+\subsection{Contributions}
+
+Our contributions are:
+\begin{itemize}
+\item An independent replication of LOLA with different LLM backends (GPT-4o, DeepSeek-7B), validating the framework's robustness to model choice.
+\item A comprehensive comparison of LOLA-UCB against four baselines (UCB, Explore-and-Commit, Pure LLM, Thompson Sampling) with Wilcoxon signed-rank significance tests.
+\item Three novel extensions (LOLA-Thompson, LOLA-BAI, LOLA-Contextual) with empirical evaluation.
+\item Sensitivity analysis showing LOLA degrades gracefully with LLM prediction noise.
+\end{itemize}
+
+\subsection{Paper Structure}
+
+The remainder of this paper proceeds as follows. Section~\ref{sec:background} reviews relevant literature on multi-armed bandits, LLM prediction, and their intersection. Section~\ref{sec:data} describes the Upworthy dataset and our preprocessing. Section~\ref{sec:methodology} presents the LOLA framework, baseline algorithms, and our extensions. Section~\ref{sec:results} reports empirical findings. Section~\ref{sec:discussion} discusses implications, limitations, and future directions.

@@ -1,0 +1,8 @@
+Our Method,Our Accuracy (%),Paper Method,Paper Accuracy (%),Gap (pp)
+Embedding (OpenAI-256E + Linear),44.05,Embedding (OpenAI-256E + Linear),46.28,-2.23
+LoRA fine-tuning (DeepSeek-7B),42.89,LoRA fine-tuning (Llama-3-8B),46.86,-3.97
+"Prompt (GPT-4o, 0-shot)",35.77,Prompt-based (GPT-4),39.96,-4.19
+"Prompt (GPT-4o-mini, 0-shot)",35.28,—,—,—
+"Prompt (GPT-4o-mini, 2 demos)",33.82,—,—,—
+"Prompt (GPT-4o-mini, 5 demos)",33.49,—,—,—
+Random guess,29.91,Random guess,33.02,-3.11

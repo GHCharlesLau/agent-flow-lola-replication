@@ -1,0 +1,8 @@
+Method,Best-Arm Accuracy
+Random guess,29.91%
+"Prompt (GPT-4o-mini, 0-shot)",35.28%
+"Prompt (GPT-4o, 0-shot)",35.77%
+"Prompt (GPT-4o-mini, 2 demos)",33.82%
+"Prompt (GPT-4o-mini, 5 demos)",33.49%
+Embedding (OpenAI-256E + Linear),44.05%
+LoRA fine-tuning (DeepSeek-7B),42.89%

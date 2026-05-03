@@ -1,0 +1,87 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Problem Formulation}
+
+We model content experimentation as a stochastic multi-armed bandit. At each round $t = 1, \ldots, T$, the learner selects a headline (arm) $a_t \in \{1, \ldots, K\}$ and observes a Bernoulli reward $r_t \sim \text{Bernoulli}(\mu_{a_t})$, where $\mu_k$ is the true CTR of headline $k$. The total horizon is $T = \tau \times K$, where $\tau$ controls the per-arm impression budget.
+
+Performance is measured by cumulative regret (Equation~\ref{eq:regret}). We simulate bandit algorithms on historical A/B test data, using the observed CTR as the true reward probability. Clicks at each round are drawn from $\text{Bernoulli}(\mu_{a_t})$, and we run 5 independent seeds per configuration to account for simulation variance.
+
+\subsection{The LOLA Framework}
+
+LOLA (LLM-Assisted Online Learning Algorithm) operates in two steps:
+
+\begin{enumerate}
+\item \textbf{Offline LLM prediction.} Before the bandit experiment begins, an LLM generates CTR predictions $\hat{\mu}_k^{\text{LLM}}$ for each arm. These predictions can come from prompting, embeddings, or fine-tuning.
+
+\item \textbf{Online bandit learning.} The LLM predictions are integrated into the bandit algorithm via LLM-2UCBs (Algorithm~1).
+\end{enumerate}
+
+\subsection{Algorithm 1: LLM-2UCBs}
+
+The LLM-2UCBs algorithm computes two UCB indices for each arm and selects the arm that maximizes their minimum:
+
+\begin{align}
+U_k^1 &= \hat{p}_k + \alpha \sqrt{\frac{\log t}{n_k}} \label{eq:ucb1} \\
+U_k^2 &= \frac{c_k + \hat{\mu}_k^{\text{LLM}} \cdot n_{\max}}{n_k + n_{\max}} + \alpha \sqrt{\frac{\log t}{n_k + n_{\max}}} \label{eq:ucb2} \\
+a_t &= \arg\max_k \min\{U_k^1, U_k^2\} \label{eq:lola_select}
+\end{align}
+
+\begin{itemize}
+\item $U_k^1$ is the standard UCB index (Equation~\ref{eq:ucb1}), reflecting empirical evidence only.
+\item $U_k^2$ is the LLM-augmented UCB index (Equation~\ref{eq:ucb2}), which treats the LLM prediction as $n_{\max}$ pseudo-samples. The effective mean $\frac{c_k + \hat{\mu}_k^{\text{LLM}} \cdot n_{\max}}{n_k + n_{\max}}$ blends observed rewards with the LLM prior.
+\item The $\min\{\cdot,\cdot\}$ selection (Equation~\ref{eq:lola_select}) is conservative: it only favors the LLM-augmented index when it agrees with empirical evidence, guarding against LLM mispredictions.
+\end{itemize}
+
+Two hyperparameters control LLM-2UCBs:
+\begin{itemize}
+\item $\alpha$: exploration parameter (shared with standard UCB)
+\item $n_{\max}$: number of pseudo-samples attributed to the LLM prediction. Higher values give more weight to the LLM prior, making the algorithm more ``confident'' in LLM predictions.
+\end{itemize}
+
+\subsection{Pure LLM Prediction Methods}
+
+We evaluate three LLM approaches for generating CTR predictions:
+
+\subsubsection{Prompt-based (GPT-4o)}
+
+We query GPT-4o with a structured prompt requesting a CTR estimate for each headline, tested in zero-shot, 2-demo, and 5-demo configurations. The model returns a numerical CTR estimate which we clip to $[0, 0.1]$.
+
+\subsubsection{Embedding-based (Ridge Regression)}
+
+We compute 256-dimensional embeddings using OpenAI's text-embedding-3-large model and train a Ridge regression model on the training set to predict CTR from embeddings. This approach leverages semantic similarity between headlines while avoiding per-headline API calls during inference.
+
+\subsubsection{LoRA Fine-tuning (DeepSeek-7B)}
+
+We fine-tune DeepSeek-LLM-7B-Chat using QLoRA~\citep{hu2022lora} (4-bit quantization, rank $r=4$, dropout 0.3, targeting query and value projection matrices). The model is trained to predict CTR directly from headline text for 10 epochs with a linear learning rate schedule from $2 \times 10^{-5}$ to 0.
+
+\subsection{Baseline Bandit Algorithms}
+
+We compare LOLA against:
+\begin{itemize}
+\item \textbf{Standard UCB} with tuned $\alpha$
+\item \textbf{Explore-and-Commit} with exploration fraction $\rho$
+\item \textbf{Pure LLM}: always select the arm with the highest LLM-predicted CTR (no online learning)
+\end{itemize}
+
+\subsection{Extensions}
+
+\subsubsection{LOLA-Thompson Sampling}
+
+We extend Thompson Sampling to incorporate LLM predictions as informative Beta priors. For each arm $k$, we set:
+\begin{equation}
+\alpha_k^{\text{prior}} = \hat{\mu}_k^{\text{LLM}} \cdot n_{\max}, \quad \beta_k^{\text{prior}} = (1 - \hat{\mu}_k^{\text{LLM}}) \cdot n_{\max}
+\end{equation}
+The posterior at round $t$ is $\text{Beta}(\alpha_k^{\text{prior}} + s_k,\; \beta_k^{\text{prior}} + f_k)$, where $s_k$ and $f_k$ are observed successes and failures. The arm with the highest posterior sample is selected.
+
+\subsubsection{LOLA-BAI (Best Arm Identification)}
+
+We adapt LOLA to the BAI setting. The algorithm first uses LLM predictions to reduce the candidate set: arms whose LLM-predicted CTR falls below $0.5 \times$ the CTR range from the top prediction are eliminated. Uniform sampling is then applied within the reduced candidate set until a gap-based stopping criterion is met (best and second-best confidence intervals no longer overlap).
+
+\subsubsection{LOLA-Contextual Bandits}
+
+We extend LOLA to incorporate contextual information from headline embeddings. Because text-embedding-3-large produces L2-normalized vectors ($\|x_k\| \approx 1.0$ for all $k$), using the norm as a bonus does not differentiate arms. Instead, we compute the cosine similarity between each arm's embedding and a reward-weighted centroid of previously observed arms. Arms more similar to high-reward contexts receive a larger exploration bonus:
+\begin{equation}
+U_k^{\text{ctx}} = \bar{p}_k^{\text{LLM}} + \alpha \sqrt{\frac{\log t}{n_k + n_{\max}}} \cdot (0.5 + \text{sim}(x_k, \tilde{c}))
+\end{equation}
+where $\tilde{c}$ is the reward-weighted centroid and $\text{sim}(\cdot,\cdot)$ is cosine similarity normalized to $[0, 1]$.

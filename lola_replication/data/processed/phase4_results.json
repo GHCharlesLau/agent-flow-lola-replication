@@ -1,0 +1,8 @@
+{
+  "best_lola_alpha": 0.08,
+  "best_lola_n_max": 1400,
+  "best_ucb_alpha": 0.06,
+  "best_ec_rho": 0.3,
+  "tune_tau": 200,
+  "tune_seeds": 5
+}

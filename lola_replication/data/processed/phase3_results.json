@@ -1,0 +1,9 @@
+{
+  "Random guess": 0.2990559788009275,
+  "Prompt (GPT-4o-mini, 0-shot)": 0.3527658164955283,
+  "Prompt (GPT-4o, 0-shot)": 0.3577343491222259,
+  "Prompt (GPT-4o-mini, 2 demos)": 0.3381914541238821,
+  "Prompt (GPT-4o-mini, 5 demos)": 0.33487909903941704,
+  "Embedding (OpenAI-256E + Linear)": 0.4405432262338523,
+  "LoRA fine-tuning (DeepSeek-7B)": 0.4289
+}

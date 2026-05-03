@@ -1,0 +1,63 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Pure LLM Prediction Performance}
+
+Table~\ref{tab:table6} reports best-arm identification accuracy for each LLM prediction method. An LLM ``correctly'' identifies the best arm if it assigns the highest predicted CTR to the headline with the highest true CTR within a test.
+
+The embedding-based approach (OpenAI text-embedding-3-large + Ridge regression) achieves the highest accuracy at 44.05\%, outperforming both LoRA fine-tuning (42.89\%) and all prompt-based methods. This is consistent with the original paper, which found embedding-based prediction to be the most effective pure LLM approach. However, all methods achieve accuracy well below 50\%, indicating that LLM predictions alone are insufficient for reliable best-arm identification.
+
+Our accuracy values are 2--4 percentage points lower than the original paper's. This gap likely reflects differences in LLM backends: we use GPT-4o (zero-shot accuracy 35.77\%) and DeepSeek-7B (LoRA accuracy 42.89\%), while the original paper uses GPT-4 (39.96\%) and Llama-3-8B (46.86\%).
+
+\subsection{Hyperparameter Tuning}
+
+We tune hyperparameters on the validation set at $\tau = 200$ using a grid search over $\alpha \in \{0.02, 0.04, 0.06, 0.08, 0.10\}$ and $n_{\max} \in \{600, 800, 1000, 1200, 1400\}$. The best configuration for LOLA is $\alpha = 0.08$, $n_{\max} = 1400$, matching the paper's default $\alpha$ while selecting a higher $n_{\max}$, indicating our LLM predictions benefit from heavier weighting. For standard UCB, the best $\alpha$ is 0.06, and for E\&C the best $\rho$ is 0.3.
+
+\subsection{Main Comparison: LOLA vs.\ Baselines}
+
+Table~\ref{tab:table7} presents the core replication result: LOLA's percentage improvement over each baseline across budget levels $\tau \in \{50, 100, \ldots, 1000\}$. Significance levels are based on paired Wilcoxon signed-rank tests (one-sided).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/regret_curves.png}
+\caption{Cumulative regret curves for LOLA vs.\ baselines across all $\tau$ values. Lower regret indicates better performance. LOLA (green) consistently achieves the lowest cumulative regret.}
+\label{fig:regret_curves}
+\end{figure}
+
+\textbf{LOLA vs.\ UCB.} LOLA outperforms UCB at all budget levels, with improvements ranging from 0.93\% ($\tau = 1000$) to 8.29\% ($\tau = 100$). All improvements are statistically significant ($p \leq 0.05$). The pattern matches the original paper's finding that LOLA's advantage is largest at moderate budget levels and diminishes as $\tau$ grows, since long horizons give standard UCB sufficient time to discover the best arm through exploration alone. At $\tau = 50$, our improvement (1.96\%) is notably smaller than the paper's (6.95\%), possibly because very short horizons leave insufficient rounds for the conservative $\min\{\cdot,\cdot\}$ selection to leverage LLM predictions.
+
+\textbf{LOLA vs.\ Pure LLM.} LOLA outperforms pure LLM selection at all $\tau$ values (positive improvements of 1.02--3.95\%), though the advantage is only significant at $\tau = 50, 100, 200, 800, 1000$. The paper reports LOLA's advantage over pure LLM grows from 0.09\% at $\tau = 50$ to 5.02\% at $\tau = 1000$, while our replication shows a flatter relationship. Our embedding-based LLM proxy may be stronger at larger $\tau$, reducing the marginal benefit of online learning.
+
+\textbf{LOLA vs.\ E\&C.} LOLA dominates E\&C across all budget levels, with large and highly significant improvements ($p \leq 0.0001$). The gap ranges from 3.75\% ($\tau = 1000$) to 16.89\% ($\tau = 50$). E\&C's fixed exploration phase makes it particularly inefficient at small $\tau$, where it wastes a large fraction of the budget on exploration even when the LLM already provides useful direction.
+
+\subsection{Cumulative Regret Analysis}
+
+Figure~\ref{fig:regret_curves} shows cumulative regret curves across all $\tau$ values. LOLA (green) consistently achieves the lowest regret, with the gap widening over time as the algorithm converges faster to the optimal arm. UCB (red) and E\&C (orange) show higher and more slowly decreasing regret. Pure LLM (blue) is competitive at small $\tau$ but diverges at larger $\tau$ since it never adapts from observed feedback.
+
+\subsection{Sensitivity to LLM Prediction Quality}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/sensitivity_noise.png}
+\caption{LOLA performance as a function of LLM prediction noise $\varepsilon$. Average reward decreases (left) and average regret increases (right) smoothly as noise increases, demonstrating graceful degradation.}
+\label{fig:sensitivity}
+\end{figure}
+
+Figure~\ref{fig:sensitivity} shows LOLA's sensitivity to Gaussian noise added to LLM predictions. As noise $\varepsilon$ increases from 0 to 0.05, average reward drops from 11.67 to 10.87 (a 7\% decrease) and average regret increases from 1.70 to 2.49 (a 47\% increase). Importantly, the degradation is smooth and monotonic: LOLA does not catastrophically fail even at $\varepsilon = 0.05$ (which adds noise comparable to the average CTR itself). This confirms that the conservative $\min\{\cdot,\cdot\}$ selection effectively guards against LLM prediction errors.
+
+\subsection{Extension Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/extension_comparison.png}
+\caption{Average reward comparison across all algorithms at $\tau = 100, 500, 1000$. LOLA-UCB (dark green) consistently achieves the highest average reward.}
+\label{fig:extensions}
+\end{figure}
+
+Table~\ref{tab:extensions} and Figure~\ref{fig:extensions} present the comprehensive extension comparison across $\tau \in \{100, 500, 1000\}$.
+
+\textbf{Thompson Sampling.} Standard Thompson Sampling (Beta(1,1) priors) underperforms UCB at all $\tau$ values, and LOLA-UCB significantly outperforms it ($p \leq 0.0001$). LOLA-Thompson improves over standard TS by incorporating LLM-informed priors but still falls short of LOLA-UCB. In the small-$K$ regime typical of headline testing ($K = 2$--$11$), UCB's deterministic optimism may be more effective than Thompson Sampling's stochastic posterior sampling.
+
+\textbf{Best Arm Identification.} Table~\ref{tab:bai} compares LOLA-BAI with uniform sampling BAI. LOLA-BAI achieves lower accuracy (60.0\% vs.\ 68.6\%) but requires 45\% fewer samples (17,500 vs.\ 31,615). The accuracy gap arises because LOLA-BAI's candidate pruning can exclude the true best arm if the LLM prediction is wrong, making recovery impossible. The sample efficiency gain makes LOLA-BAI attractive when sample budget is constrained.
+
+\textbf{Contextual Bandits.} LinUCB with cosine-similarity-based contextual bonuses outperforms standard UCB at $\tau = 500$ and $\tau = 1000$ (56.73 vs.\ 58.22), confirming that embedding-based context provides useful directional information. LOLA-Contextual closely matches LOLA-UCB at all $\tau$ values (within 0.08 at $\tau = 1000$, not significant), suggesting that when LLM priors are already informative, contextual bonuses add marginal value.

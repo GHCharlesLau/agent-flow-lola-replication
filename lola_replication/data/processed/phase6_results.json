@@ -1,0 +1,53 @@
+{
+  "extension_results": [
+    {
+      "tau": 100,
+      "UCB": "5.25 \u00b1 5.53",
+      "E&C (\u03c1=0.3)": "4.54 \u00b1 5.16",
+      "Pure LLM": "5.55 \u00b1 5.67",
+      "LOLA-UCB": "5.69 \u00b1 5.78",
+      "Thompson Sampling": "5.15 \u00b1 5.36",
+      "LOLA-Thompson": "5.47 \u00b1 5.58",
+      "LinUCB": "5.31 \u00b1 5.70",
+      "LOLA-Contextual": "5.63 \u00b1 5.70"
+    },
+    {
+      "tau": 500,
+      "UCB": "28.00 \u00b1 27.41",
+      "E&C (\u03c1=0.3)": "25.93 \u00b1 26.27",
+      "Pure LLM": "28.89 \u00b1 26.21",
+      "LOLA-UCB": "28.92 \u00b1 28.02",
+      "Thompson Sampling": "27.06 \u00b1 26.18",
+      "LOLA-Thompson": "28.12 \u00b1 27.12",
+      "LinUCB": "27.65 \u00b1 27.08",
+      "LOLA-Contextual": "28.94 \u00b1 27.75"
+    },
+    {
+      "tau": 1000,
+      "UCB": "58.22 \u00b1 56.07",
+      "E&C (\u03c1=0.3)": "54.01 \u00b1 51.98",
+      "Pure LLM": "56.53 \u00b1 52.22",
+      "LOLA-UCB": "58.76 \u00b1 55.55",
+      "Thompson Sampling": "55.96 \u00b1 53.34",
+      "LOLA-Thompson": "57.51 \u00b1 55.05",
+      "LinUCB": "56.73 \u00b1 54.53",
+      "LOLA-Contextual": "58.68 \u00b1 55.37"
+    }
+  ],
+  "bai_results": [
+    {
+      "algorithm": "bai_lola",
+      "accuracy": 0.6000662471016893,
+      "avg_samples": 17500.080291487247,
+      "std_samples": 10247.034619984408,
+      "n_tests": 15095
+    },
+    {
+      "algorithm": "bai_uniform",
+      "accuracy": 0.6855250082808877,
+      "avg_samples": 31614.78741305068,
+      "std_samples": 15639.625860676222,
+      "n_tests": 15095
+    }
+  ]
+}

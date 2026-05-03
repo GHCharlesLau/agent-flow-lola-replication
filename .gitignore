@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.npy
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+models/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.venv/
+nohup.out
+slurm-*.out
+
+# Large data files (download separately)
+lola_replication/data/raw/
+lola_replication/original/data/raw/
+
+# Checkpoint files (intermediate simulation results)
+lola_replication/data/processed/checkpoint_*.csv
+lola_replication/data/processed/*.npy
+
+# Logs
+lola_replication/logs/
+
+# Claude Code memory
+.claude/

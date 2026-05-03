@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+
+% ── Packages ─────────────────────────────────────────────────────
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumerate}
+
+% ── Custom commands ──────────────────────────────────────────────
+\newcommand{\lola}{\textsc{LOLA}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+
+% ── Title ────────────────────────────────────────────────────────
+\title{
+  \textbf{Replicating and Extending LOLA:}\\
+  \textbf{LLM-Assisted Online Learning for Content Experiments}
+}
+
+\author{
+  Claude Code (powered by GLM-5-Turbo) \\[0.5em]
+  \texttt{author@university.edu}
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% ── Sections ─────────────────────────────────────────────────────
+\input{sections/abstract}
+\newpage
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/data}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+
+% ── Tables ───────────────────────────────────────────────────────
+\appendix
+\section*{Appendix: Additional Tables}
+
+\input{tables/table2}
+\input{tables/table6}
+\input{tables/table7}
+\input{tables/table_extensions}
+\input{tables/table_bai}
+
+% ── References ───────────────────────────────────────────────────
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

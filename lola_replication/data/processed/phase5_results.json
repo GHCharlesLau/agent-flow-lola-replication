@@ -1,0 +1,107 @@
+{
+  "table7": [
+    {
+      "tau": 50,
+      "LOLA_vs_ucb": "1.96%*",
+      "paper_vs_ucb": "6.95%",
+      "LOLA_vs_pure_llm": "2.03%****",
+      "paper_vs_pure_llm": "0.09%",
+      "LOLA_vs_ec": "16.89%****",
+      "paper_vs_ec": "8.69%"
+    },
+    {
+      "tau": 100,
+      "LOLA_vs_ucb": "8.29%****",
+      "paper_vs_ucb": "6.38%",
+      "LOLA_vs_pure_llm": "2.45%****",
+      "paper_vs_pure_llm": "1.03%",
+      "LOLA_vs_ec": "8.37%****",
+      "paper_vs_ec": "7.72%"
+    },
+    {
+      "tau": 200,
+      "LOLA_vs_ucb": "4.26%****",
+      "paper_vs_ucb": "4.98%",
+      "LOLA_vs_pure_llm": "2.90%****",
+      "paper_vs_pure_llm": "1.78%",
+      "LOLA_vs_ec": "4.12%****",
+      "paper_vs_ec": "8.16%"
+    },
+    {
+      "tau": 400,
+      "LOLA_vs_ucb": "3.82%****",
+      "paper_vs_ucb": "3.96%",
+      "LOLA_vs_pure_llm": "1.02%",
+      "paper_vs_pure_llm": "3.02%",
+      "LOLA_vs_ec": "3.76%****",
+      "paper_vs_ec": "5.76%"
+    },
+    {
+      "tau": 600,
+      "LOLA_vs_ucb": "3.71%****",
+      "paper_vs_ucb": "3.04%",
+      "LOLA_vs_pure_llm": "2.01%",
+      "paper_vs_pure_llm": "3.49%",
+      "LOLA_vs_ec": "7.07%****",
+      "paper_vs_ec": "4.83%"
+    },
+    {
+      "tau": 800,
+      "LOLA_vs_ucb": "2.50%****",
+      "paper_vs_ucb": "2.35%",
+      "LOLA_vs_pure_llm": "3.24%",
+      "paper_vs_pure_llm": "4.20%",
+      "LOLA_vs_ec": "4.50%****",
+      "paper_vs_ec": "5.36%"
+    },
+    {
+      "tau": 1000,
+      "LOLA_vs_ucb": "0.93%****",
+      "paper_vs_ucb": "2.23%",
+      "LOLA_vs_pure_llm": "3.95%",
+      "paper_vs_pure_llm": "5.02%",
+      "LOLA_vs_ec": "3.75%****",
+      "paper_vs_ec": "5.08%"
+    }
+  ],
+  "best_hyperparams": {
+    "best_lola_alpha": 0.08,
+    "best_lola_n_max": 1400,
+    "best_ucb_alpha": 0.06,
+    "best_ec_rho": 0.3,
+    "tune_tau": 200,
+    "tune_seeds": 5
+  },
+  "sensitivity_noise": [
+    {
+      "epsilon": 0.0,
+      "avg_reward": 11.66631334879099,
+      "std_reward": 11.280066283136886,
+      "avg_regret": 1.69864020929384
+    },
+    {
+      "epsilon": 0.005,
+      "avg_reward": 11.368466379595892,
+      "std_reward": 11.270625610673,
+      "avg_regret": 1.9964871784889375
+    },
+    {
+      "epsilon": 0.01,
+      "avg_reward": 11.144352434580988,
+      "std_reward": 11.031793182335484,
+      "avg_regret": 2.2206011235038434
+    },
+    {
+      "epsilon": 0.02,
+      "avg_reward": 11.001324942033786,
+      "std_reward": 10.962527559839584,
+      "avg_regret": 2.3636286160510447
+    },
+    {
+      "epsilon": 0.05,
+      "avg_reward": 10.869956939383902,
+      "std_reward": 10.898397227825038,
+      "avg_regret": 2.4949966187009287
+    }
+  ]
+}
